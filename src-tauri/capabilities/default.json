@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "ShelfHelper's windows may call only this app's own commands, plus drag and close their own frameless window.",
+  "windows": ["main", "detail", "settings", "setup", "gmail-guide"],
+  "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-close"]
+}

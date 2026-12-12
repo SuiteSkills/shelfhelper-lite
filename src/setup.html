@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShelfHelper · setup</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="setup.js" defer></script>
+  </head>
+  <body class="detail settings setup">
+    <div class="dragbar" data-tauri-drag-region>
+      <div class="crumbs" data-tauri-drag-region>ShelfHelper › <b>Welcome</b> <span class="hint" id="version"></span></div>
+      <button id="close" class="icon" title="Set up later">✕</button>
+    </div>
+
+    <form class="detail-scroll" id="form" autocomplete="off">
+      <div class="card-box">
+        <h3>Welcome to ShelfHelper</h3>
+        <p class="hint" id="intro">Drop a book idea in, and ShelfHelper researches it, writes the listing, and builds print-ready PDFs for Amazon KDP paperbacks. It runs on your PC and uses your own Claude plan.</p>
+        <p class="hint"><b>ShelfHelper never logs into KDP or uploads anything.</b> You paste the listing and upload the files yourself, then click <b>Mark as uploaded</b>. Your KDP account stays in your hands.</p>
+      </div>
+
+      <div class="card-box">
+        <h3>1 · Your pen name</h3>
+        <label class="field"><span>Author name <i>printed on covers and used for KDP's Author field</i></span>
+          <input id="authorName" maxlength="120" placeholder="e.g. Jane Q. Writer" /></label>
+      </div>
+
+      <div class="card-box">
+        <h3>2 · Claude Code</h3>
+        <p class="hint">Research, listings and book specs are written by Claude Code, signed in with your own Claude plan (Pro or Max). Jobs count toward that plan's usage.</p>
+        <div class="actions"><button type="button" id="check-claude">Check Claude</button></div>
+        <div class="check-result" id="claude-result"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>3 · Where ShelfHelper keeps your books</h3>
+        <label class="field"><span>Data folder <i>Inbox, books, PDFs, database</i></span>
+          <span class="idea-row"><input id="dataFolder" maxlength="400" /><button type="button" id="pick-data">Choose…</button></span></label>
+        <div class="hint" id="data-note"></div>
+      </div>
+
+      <div class="card-box" id="gmail-box">
+        <h3>4 · KDP emails (optional)</h3>
+        <label class="field"><span>Gmail address that gets your KDP emails <i>lets ShelfHelper mark books Live by itself; leave blank to skip</i></span>
+          <input id="kdpEmail" maxlength="200" placeholder="you@gmail.com" /></label>
+        <p class="hint">Connecting Gmail needs a one-time Google setup, about 10 minutes. Without it, click <b>Mark as live</b> on a book yourself.</p>
+        <div class="actions"><button type="button" id="gmail-guide">Open the Gmail setup guide</button></div>
+      </div>
+
+      <div class="card-box" id="lic-box">
+        <h3>5 · License key (optional)</h3>
+        <label class="field"><span>From your Gumroad receipt email <i>leave blank to use ShelfHelper Lite (free)</i></span>
+          <input id="licKey" maxlength="60" placeholder="ABCD1234-ABCD1234-ABCD1234-ABCD1234" spellcheck="false" /></label>
+        <p class="hint">Lite covers ideas, research, listings and the Fill KDP panel. The key unlocks outline &amp; specs, the PDF builder, the nightly run, the Gmail watcher, sales import and backups. You can enter it later in Settings.</p>
+      </div>
+
+      <div class="card-box">
+        <h3>Other pieces</h3>
+        <ul class="tool-list" id="tools"></ul>
+      </div>
+
+      <div class="save-row">
+        <button type="submit" class="primary" id="finish">Finish</button>
+        <button type="button" id="later">Set up later</button>
+        <span id="msg"></span>
+      </div>
+    </form>
+  </body>
+</html>

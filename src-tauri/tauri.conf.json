@@ -1,0 +1,53 @@
+{
+    "$schema":  "https://schema.tauri.app/config/2",
+    "productName":  "ShelfHelper",
+    "version":  "1.0.0",
+    "identifier":  "com.suiteskills.shelfhelper",
+    "build":  {
+                  "frontendDist":  "../src"
+              },
+    "app":  {
+                "withGlobalTauri":  true,
+                "windows":  [
+                                {
+                                    "label":  "main",
+                                    "title":  "ShelfHelper",
+                                    "width":  360,
+                                    "height":  820,
+                                    "minWidth":  40,
+                                    "minHeight":  400,
+                                    "skipTaskbar":  true
+                                }
+                            ],
+                "security":  {
+                                 "csp":  "default-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027; script-src \u0027self\u0027"
+                             }
+            },
+    "bundle":  {
+                   "active":  true,
+                   "targets":  [
+                                   "nsis"
+                               ],
+                   "icon":  [
+                                "icons/32x32.png",
+                                "icons/128x128.png",
+                                "icons/128x128@2x.png",
+                                "icons/icon.icns",
+                                "icons/icon.ico"
+                            ],
+                   "shortDescription":  "Book ideas to upload-ready KDP kits.",
+                   "copyright":  "Copyright 2026 SuiteSkills.",
+                   "publisher":  "SuiteSkills",
+                   "createUpdaterArtifacts":  false,
+                   "windows":  {
+                                   "nsis":  {
+                                                "installMode":  "currentUser",
+                                                "displayLanguageSelector":  false
+                                            }
+                               },
+                   "licenseFile":  "../LICENSE"
+               },
+    "plugins":  {
+
+                }
+}

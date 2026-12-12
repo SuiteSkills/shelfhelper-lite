@@ -1,0 +1,14 @@
+{
+    "name":  "shelfhelper-lite",
+    "version":  "1.0.0",
+    "description":  "ShelfHelper Lite: KDP book ideas to listings, on your own PC.",
+    "scripts":  {
+                    "dev":  "tauri dev",
+                    "build":  "tauri build",
+                    "icon":  "tauri icon app-icon.png"
+                },
+    "devDependencies":  {
+                            "@tauri-apps/cli":  "^2.13.0"
+                        },
+    "license":  "MIT"
+}

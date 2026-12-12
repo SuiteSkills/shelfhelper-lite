@@ -1,0 +1,40 @@
+[package]
+name = "shelfhelper"
+version = "1.0.0"
+description = "ShelfHelper Lite: KDP book ideas to listings, on your own PC (open source)"
+edition = "2021"
+
+[lib]
+name = "shelfhelper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+rusqlite = { version = "0.37", features = ["bundled"] }
+getrandom = "0.3"
+tauri-plugin-dialog = "2"
+# Step 5: opening ShelfHelper again shows the running copy instead of a second one.
+tauri-plugin-single-instance = "2"
+# Step 5: backup .zip files.
+zip = { version = "4", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+
+[target.'cfg(windows)'.dependencies]
+# Windows' built-in spell checker (quality check). Same version Tauri already uses.
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Threading",
+    "Win32_Security_Credentials",
+] }

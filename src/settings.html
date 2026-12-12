@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShelfHelper · settings</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="settings.js" defer></script>
+  </head>
+  <body class="detail settings">
+    <div class="dragbar" data-tauri-drag-region>
+      <div class="crumbs" data-tauri-drag-region>ShelfHelper › <b>Settings</b></div>
+      <button id="close" class="icon" title="Close">✕</button>
+    </div>
+
+    <form class="detail-scroll" id="form" autocomplete="off">
+      <div class="card-box">
+        <h3>License <span class="count" id="edition"></span></h3>
+        <div class="check-result" id="lic-status"></div>
+        <div id="lic-enter">
+          <label class="field"><span>License key <i>in your Gumroad receipt email</i></span>
+            <span class="idea-row"><input id="lic-key" maxlength="60" placeholder="ABCD1234-ABCD1234-ABCD1234-ABCD1234" spellcheck="false" /><button type="button" id="lic-activate">Unlock</button></span></label>
+        </div>
+        <div class="actions">
+          <button type="button" id="lic-buy">Buy ShelfHelper…</button>
+          <button type="button" id="lic-check">Check now</button>
+          <button type="button" id="lic-remove" class="danger">Remove key from this PC</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Books</h3>
+        <label class="field"><span>Author name <i>on covers and in KDP's Author field</i></span>
+          <input id="authorName" maxlength="120" placeholder="e.g. Jane Q. Writer" /></label>
+        <label class="check"><input type="checkbox" id="autoResearch" /> Queue a Research job for every new idea</label>
+      </div>
+
+      <div class="card-box" id="gmail-card">
+        <h3>KDP emails (Gmail, read-only)</h3>
+        <label class="field"><span>Gmail address that gets your KDP emails</span>
+          <input id="kdpEmail" maxlength="200" /></label>
+        <div class="hint" id="gmail-note"></div>
+        <div class="actions"><button type="button" id="gmail-guide">Gmail setup guide</button><button type="button" id="gmail-client">Choose client file…</button></div>
+      </div>
+
+      <div class="card-box">
+        <h3>Jobs</h3>
+        <div class="grid2">
+          <label class="field"><span>Nightly run time <i>24-hour, e.g. 03:00</i></span>
+            <input id="nightlyTime" maxlength="5" /></label>
+          <label class="field"><span>Most jobs per night</span>
+            <input id="nightlyMaxJobs" type="number" min="1" max="50" /></label>
+          <label class="field"><span>Stop a job after (minutes)</span>
+            <input id="jobTimeoutMinutes" type="number" min="5" max="240" /></label>
+          <label class="field"><span>Claude model <i>blank = Claude Code's default</i></span>
+            <input id="claudeModel" maxlength="60" placeholder="e.g. opus or sonnet" /></label>
+        </div>
+        <details>
+          <summary class="hint">Program locations (only if ShelfHelper can't find them)</summary>
+          <label class="field"><span>claude.exe <i>blank = find it automatically</i></span>
+            <input id="claudePath" maxlength="400" /></label>
+          <label class="field"><span>python.exe <i>blank = find it automatically</i></span>
+            <input id="pythonPath" maxlength="400" /></label>
+          <label class="field"><span>Check the Inbox folder every (seconds)</span>
+            <input id="inboxPollSeconds" type="number" min="2" max="300" /></label>
+        </details>
+      </div>
+
+      <div class="card-box" id="pdf-card">
+        <h3>PDF builder</h3>
+        <p class="hint">Turns a book's specs into the interior and cover PDFs you upload to KDP. Setting it up downloads Python (python.org), three Python packages (PyPI) and a headless Chromium browser (Playwright): about 180 MB, once. Everything goes inside ShelfHelper's data folder.</p>
+        <div class="check-result" id="pdf-status"></div>
+        <div class="actions"><button type="button" id="pdf-install">Set up PDF builder</button></div>
+      </div>
+
+      <div class="card-box">
+        <h3>Windows</h3>
+        <label class="check"><input type="checkbox" id="autostart" /> Start ShelfHelper when I sign in to Windows</label>
+        <div class="hint" id="autostart-note"></div>
+      </div>
+
+      <div class="card-box" id="backup-card">
+        <h3>Backups</h3>
+        <p class="hint">A backup is one .zip with your books, research, PDFs, listings, sales history and settings.</p>
+        <div class="grid2">
+          <label class="field"><span>Back up automatically every (days) <i>0 = only by hand</i></span>
+            <input id="autoBackupDays" type="number" min="0" max="90" /></label>
+          <label class="field"><span>Keep this many backups</span>
+            <input id="backupKeep" type="number" min="1" max="100" /></label>
+        </div>
+        <label class="field"><span>Backup folder <i>blank = inside the data folder</i></span>
+          <span class="idea-row"><input id="backupFolder" maxlength="400" /><button type="button" id="pick-backup">Choose…</button></span></label>
+        <div class="hint" id="backup-where"></div>
+        <div class="actions">
+          <button type="button" id="backup-now">Back up now</button>
+          <button type="button" id="open-backups">Open backup folder</button>
+          <button type="button" id="export">Export books &amp; sales (.csv)…</button>
+        </div>
+        <ul class="backup-list" id="backups"></ul>
+      </div>
+
+      <div class="card-box">
+        <h3>About</h3>
+        <p class="hint" id="version"></p>
+        <div class="check-result" id="upd-status"></div>
+        <div class="actions">
+          <button type="button" id="upd-check">Check for updates</button>
+          <button type="button" id="upd-install" class="primary" hidden>Install update and restart</button>
+          <button type="button" id="run-setup">Run first-time setup again…</button>
+        </div>
+      </div>
+
+      <div class="hint" id="where"></div>
+      <div class="save-row">
+        <button type="submit" class="primary" id="save" disabled>Save</button>
+        <span id="msg"></span>
+      </div>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShelfHelper · Gmail setup</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="gmail-guide.js" defer></script>
+  </head>
+  <body class="detail settings guide">
+    <div class="dragbar" data-tauri-drag-region>
+      <div class="crumbs" data-tauri-drag-region>ShelfHelper › <b>Gmail setup</b></div>
+      <button id="close" class="icon" title="Close">✕</button>
+    </div>
+
+    <div class="detail-scroll">
+      <div class="card-box">
+        <h3>What this is for</h3>
+        <p class="hint">With Gmail connected, ShelfHelper reads Amazon KDP's emails and moves a book to <b>Live</b> (or <b>Needs action</b>) by itself. It's optional: without it, click <b>Mark as live</b> on a book yourself.</p>
+        <p class="hint"><b>Read-only.</b> ShelfHelper asks Google for read access only, so it can't send, delete, label or change mail. The sign-in is kept in Windows Credential Manager, and mail never leaves your PC.</p>
+        <p class="hint">Google doesn't let one shared app read strangers' Gmail without a paid audit, so you register ShelfHelper as <b>your own private Google app</b>. It's free (no billing account needed) and takes about 10 minutes, once.</p>
+        <ul class="tool-list" id="status"></ul>
+        <p class="error" id="lite-note" hidden>The Gmail watcher is part of the full version. Enter your license key in Settings → License first.</p>
+      </div>
+
+      <div class="card-box">
+        <h3>Before you start</h3>
+        <p class="hint">In your web browser, sign in to Google with <b>the Gmail address that gets your KDP emails</b> <span id="watch"></span>. If you have several Google accounts, check the round picture at the top right of each Google page: every step below must be done as that account.</p>
+      </div>
+
+      <div class="card-box guide-step">
+        <h3>1 · Create a project</h3>
+        <ol class="guide-list">
+          <li>Click <b>Open</b>. If Google asks, agree to the Google Cloud terms.</li>
+          <li>Project name: <b>ShelfHelper</b>. Leave Location as it is. Click <b>Create</b>.</li>
+          <li>Wait a few seconds, then make sure <b>ShelfHelper</b> is the project shown at the top left of the page before step 2.</li>
+        </ol>
+        <div class="actions"><button type="button" data-open="project">Open</button></div>
+      </div>
+
+      <div class="card-box guide-step">
+        <h3>2 · Turn on the Gmail API</h3>
+        <ol class="guide-list">
+          <li>Click <b>Open</b>. It's the Gmail API page for the selected project.</li>
+          <li>Click <b>Enable</b>. (If it says <b>Manage</b>, it's already on.)</li>
+        </ol>
+        <div class="actions"><button type="button" data-open="api">Open</button></div>
+      </div>
+
+      <div class="card-box guide-step">
+        <h3>3 · Describe the app and publish it</h3>
+        <ol class="guide-list">
+          <li>Click <b>Open branding</b>. If you see <b>Get started</b>, click it and fill in:
+            <ul>
+              <li>App name: <b>ShelfHelper</b>; User support email: your Gmail. Click <b>Next</b>.</li>
+              <li>Audience: <b>External</b>. Click <b>Next</b>.</li>
+              <li>Contact information: your Gmail. Click <b>Next</b>, tick the agreement, then <b>Continue</b> and <b>Create</b>.</li>
+            </ul>
+          </li>
+          <li>Click <b>Open audience</b>. Under <b>Publishing status</b>, click <b>Publish app</b>, then <b>Confirm</b>. The status should now read <b>In production</b>.</li>
+        </ol>
+        <p class="hint"><b>Don't skip publishing.</b> While the app is in "Testing", Google ends the sign-in every 7 days and you'd have to connect again each week. You don't need to apply for verification: that's only for apps used by many people.</p>
+        <p class="hint">Rather stay in Testing? Then add your Gmail under <b>Test users</b> on the same page, or Google refuses the sign-in.</p>
+        <div class="actions"><button type="button" data-open="branding">Open branding</button><button type="button" data-open="audience">Open audience</button></div>
+      </div>
+
+      <div class="card-box guide-step">
+        <h3>4 · Create a Desktop client and download it</h3>
+        <ol class="guide-list">
+          <li>Click <b>Open</b>, then <b>Create client</b>.</li>
+          <li>Application type: <b>Desktop app</b> (not "Web application"). Name: <b>ShelfHelper</b>. Click <b>Create</b>.</li>
+          <li>A box shows the new client. <b>Click Download JSON in that box now.</b> Google shows the secret only this once, so if the box is closed without downloading, delete the client and create a new one.</li>
+        </ol>
+        <p class="hint">The file lands in Downloads as <b>client_secret_….json</b>. It's like a key to your private Google app: don't share it.</p>
+        <div class="actions"><button type="button" data-open="clients">Open</button></div>
+      </div>
+
+      <div class="card-box guide-step">
+        <h3>5 · Give the file to ShelfHelper</h3>
+        <p class="hint">Click <b>Choose client file…</b> and pick the client_secret_….json from Downloads. ShelfHelper checks it and keeps a copy in its data folder, so you can delete the download afterwards.</p>
+        <div class="actions"><button type="button" id="choose">Choose client file…</button></div>
+        <div class="check-result" id="choose-result"></div>
+      </div>
+
+      <div class="card-box guide-step">
+        <h3>6 · Connect</h3>
+        <ol class="guide-list">
+          <li>Click <b>Connect Gmail</b>. A Google page opens in your browser: pick your KDP Gmail account.</li>
+          <li>Google says <b>"Google hasn't verified this app"</b>. That's expected, because the app is your own and unreviewed. Click <b>Advanced</b>, then <b>Go to ShelfHelper (unsafe)</b>.</li>
+          <li>Allow <b>reading your email</b> (tick the box if there is one), then <b>Continue</b>.</li>
+          <li>The tab says ShelfHelper is connected. Close it. ShelfHelper checks for KDP emails straight away (the last 60 days), then every 30 minutes while it runs.</li>
+        </ol>
+        <div class="actions"><button type="button" class="primary" id="connect">Connect Gmail</button></div>
+        <div class="check-result" id="connect-result"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>If something goes wrong</h3>
+        <ul class="guide-list">
+          <li><b>"access_denied" or "Access blocked"</b>: the app is still in Testing and your Gmail isn't a test user. Do step 3's <b>Publish app</b>, then connect again.</li>
+          <li><b>"redirect_uri_mismatch"</b> or <b>"That client is a Web application"</b>: the client type is wrong. Do step 4 again with <b>Desktop app</b>.</li>
+          <li><b>"no client secret"</b>: the download was made after the creation box closed. Create a new Desktop client and download from its creation box.</li>
+          <li><b>"You signed in as … but ShelfHelper watches …"</b>: you picked a different Google account. Connect again and pick the KDP one, or change the address in Settings.</li>
+          <li><b>Signed out about every 7 days</b>: the app is in Testing. Publish it (step 3).</li>
+          <li><b>"Google doesn't accept the client file"</b>: the client was deleted or its secret reset. Google deletes clients that go unused for 6 months, for example if ShelfHelper isn't run for that long. Do steps 4 to 6 again.</li>
+        </ul>
+        <p class="hint">To stop, click the Gmail status in the bar's footer → <b>Disconnect</b>. That removes the sign-in from this PC and cancels it at Google. You can also delete the whole ShelfHelper project in Google Cloud.</p>
+      </div>
+
+      <div class="save-row"><button type="button" id="done">Close</button><span id="msg"></span></div>
+    </div>
+  </body>
+</html>

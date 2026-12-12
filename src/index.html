@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShelfHelper</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js" defer></script>
+  </head>
+  <body>
+    <!-- Shown only when the bar is folded to a thin strip -->
+    <div id="strip" title="Open ShelfHelper">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="n" id="strip-total" title="Books in progress"></span>
+      <span class="n bad" id="strip-bad" title="Need action"></span>
+    </div>
+
+    <div class="topbar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>ShelfHelper</span>
+        <button id="lite-tag" class="lite-tag" title="ShelfHelper Lite: click to enter a license key" hidden>Lite</button>
+      </div>
+      <button id="menu-btn" class="icon" title="Menu">⋯</button>
+      <button id="fold" class="icon" title="Fold to a thin strip">»</button>
+    </div>
+
+    <form class="box" id="idea-form" autocomplete="off">
+      <label for="idea">New book idea</label>
+      <div class="idea-row">
+        <input id="idea" placeholder="e.g. hiking log for retirees…" maxlength="200" />
+        <button type="submit" class="primary">Add</button>
+      </div>
+      <div class="hint" id="idea-msg">or drop a .txt into <span class="link" id="open-inbox">ShelfHelper\Inbox</span></div>
+    </form>
+
+    <div class="box slots" id="slots" title="KDP allows 2 new paperbacks created and 2 submitted per week. Click to log titles made in KDP outside ShelfHelper.">
+      <div class="meter-head"><span>Paperback slots this week</span><span id="slot-count"></span></div>
+      <div class="meter"><div id="slot-bar"></div></div>
+      <div class="hint" id="reset"></div>
+    </div>
+
+    <main id="pipeline"></main>
+
+    <footer>
+      <div class="row"><span>Job queue</span><span><span id="queue-state"></span> · <span id="night-state"></span></span></div>
+      <div class="row"><span>Gmail · KDP emails</span><span id="gmail-state"></span></div>
+      <div class="row"><span>Sales report</span><span id="sales-state"></span></div>
+      <div class="row" id="status-row" hidden><span id="status"></span></div>
+    </footer>
+
+    <div id="menu" class="menu" hidden></div>
+  </body>
+</html>

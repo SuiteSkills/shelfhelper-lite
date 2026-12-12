@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShelfHelper · book</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="detail.js" defer></script>
+  </head>
+  <body class="detail">
+    <div class="dragbar" data-tauri-drag-region>
+      <div class="crumbs" data-tauri-drag-region>ShelfHelper › <span id="crumb-stage"></span> › <b id="crumb-title"></b></div>
+      <button id="close" class="icon" title="Close">✕</button>
+    </div>
+
+    <div class="detail-scroll">
+      <div class="title-row">
+        <div class="grow">
+          <input id="title" maxlength="200" aria-label="Title" />
+          <textarea id="notes" placeholder="Notes: angle, audience, anything research should know…" aria-label="Notes"></textarea>
+          <div class="actions"><button id="save" class="primary" hidden>Save changes</button></div>
+        </div>
+        <div class="score">
+          <div class="hint">Niche score</div>
+          <div class="big" id="score">–</div>
+          <div class="hint" id="score-sub">after research</div>
+        </div>
+      </div>
+
+      <div class="stepper" id="stepper"></div>
+
+      <div class="grid2">
+        <div class="card-box">
+          <h3>Research</h3>
+          <div id="research"></div>
+          <div class="actions" id="decide" hidden>
+            <button id="go" class="primary" title="Move to Building and queue the listing copy">Go → Building</button>
+            <button id="skip" title="Move to Parked">Skip → Park</button>
+          </div>
+        </div>
+        <div class="card-box">
+          <h3>Stage</h3>
+          <div class="kv"><span>Now</span>
+            <select id="stage" aria-label="Move to stage"></select>
+          </div>
+          <div class="kv"><span>Since</span><span id="since"></span></div>
+          <div class="kv"><span>Added</span><span id="added"></span></div>
+          <div class="kv"><span>Build folder</span><span class="link mono" id="folder"></span></div>
+          <div class="actions" id="files"></div>
+        </div>
+      </div>
+
+      <div class="card-box" id="reviews" hidden>
+        <h3>Check Amazon reviews yourself <span class="count" id="reviews-count"></span></h3>
+        <p class="hint" id="reviews-why"></p>
+        <ul class="checklist" id="reviews-list"></ul>
+        <label class="hint" for="review-notes">What did reviewers complain about? The Listing job reads these notes.</label>
+        <textarea id="review-notes" placeholder="e.g. &quot;Only 60 days of pages, not 90&quot; · &quot;No space for medications&quot; · &quot;Joke cover, embarrassing at the doctor&quot;"></textarea>
+        <div class="actions"><button id="save-review-notes" class="primary" hidden>Save notes</button></div>
+      </div>
+
+      <div class="card-box" id="quality" hidden>
+        <h3>Quality check <span class="count" id="quality-sum"></span></h3>
+        <div class="hint" id="quality-meta"></div>
+        <div class="previews" id="previews"></div>
+        <ul class="checks-list" id="quality-list"></ul>
+        <div class="actions" id="quality-actions"></div>
+      </div>
+
+      <div class="card-box" id="fill" hidden>
+        <h3>Fill KDP <span class="count" id="fill-sum"></span></h3>
+        <p class="hint">Open KDP yourself (Bookshelf → + Create → Paperback). Go down this list in KDP's order: <b>Copy</b> a value, paste it into the same field in KDP. Rows marked <span class="yours-tag">yours</span> are for you to decide. ShelfHelper never opens or fills KDP itself.</p>
+        <div class="error" id="fill-missing"></div>
+        <div id="fill-sections"></div>
+      </div>
+
+      <div class="card-box" id="sales" hidden>
+        <h3>Sales <span class="count" id="sales-sum"></span></h3>
+        <div class="hint">From imported KDP reports, per month (Net Units Sold).</div>
+        <table class="sales"><thead><tr><th>Month</th><th class="num">Units</th><th class="num">Royalty</th></tr></thead><tbody id="sales-rows"></tbody></table>
+      </div>
+
+      <div class="card-box" id="mails" hidden>
+        <h3>KDP emails</h3>
+        <ul class="history" id="mail-list"></ul>
+      </div>
+
+      <div class="card-box">
+        <h3>Jobs</h3>
+        <ul class="jobs" id="jobs"></ul>
+        <div class="actions" id="queue-buttons"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>History</h3>
+        <ul class="history" id="history"></ul>
+      </div>
+
+      <div class="actions">
+        <button id="open-folder">Open build folder</button>
+        <button id="copy-listing" disabled>Copy listing to clipboard</button>
+        <button id="uploaded" class="primary" title="Use after you've uploaded this book to KDP yourself">Mark as uploaded</button>
+        <button id="park">Park</button>
+        <button id="delete" class="danger">Delete</button>
+      </div>
+      <div id="msg"></div>
+      <div class="actions" id="msg-actions" hidden></div>
+    </div>
+  </body>
+</html>
